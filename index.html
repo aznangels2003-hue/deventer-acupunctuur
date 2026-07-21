@@ -1,4 +1,8 @@
-
+<?php 
+$content = json_decode(file_get_contents(__DIR__ . '/content.json'), true); 
+?>
+<!DOCTYPE html>
+...
 <!DOCTYPE html>
 <!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
 <!DOCTYPE html>
@@ -769,7 +773,43 @@
 
 <script src="/assets/js/main.js"></script>
 
+<!-- Supabase Script voor dynamische inhoud -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+    const SUPABASE_URL = 'https://lsovxbvxpmwgsdnxzpoc.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_emfqWhdbKJRC5srUh1RjPQ_RyIuy9I3'; // Plak hier exact dezelfde publishable key!
 
+    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function fetchContent() {
+        const { data, error } = await supabase.from('site_content').select('*').limit(1).single();
+        if (data) {
+            // Zoekt elementen met id's op en vult de Supabase-data in
+            const telEl = document.getElementById('site-telefoon');
+            if (telEl) {
+                telEl.innerText = data.telefoon;
+                telEl.href = 'tel:' + data.telefoon;
+            }
+
+            const mailEl = document.getElementById('site-email');
+            if (mailEl) {
+                mailEl.innerText = data.email;
+                mailEl.href = 'mailto:' + data.email;
+            }
+
+            const introEl = document.getElementById('site-intro');
+            if (introEl) {
+                introEl.innerText = data.intro_tekst;
+            }
+
+            const fotoEl = document.getElementById('site-foto');
+            if (fotoEl && data.foto_over_mij) {
+                fotoEl.src = data.foto_over_mij;
+            }
+        }
+    }
+    fetchContent();
+</script>
 
 </body>
 
