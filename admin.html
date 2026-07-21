@@ -32,71 +32,86 @@
         <div class="mb-3">
             <label class="form-label font-weight-bold">Foto 'Over Mij' wijzigen</label>
             <input type="file" id="fotoFile" class="form-control" accept="image/*">
-            <small class="text-muted d-block mt-1" id="huidigeFoto">Huidige foto laden...</small>
+            <small class="text-muted d-block mt-1" id="huidigeFoto">Laden...</small>
         </div>
 
-        <button type="submit" class="btn btn-success w-100 py-2">Opslaan op Website</button>
+        <button type="submit" id="btnSubmit" class="btn btn-success w-100 py-2">Opslaan op Website</button>
     </form>
 
 </div>
 
 <script>
-    // Supabase gegevens
     const SUPABASE_URL = 'https://lsovxbvxpmwgsdnxzpoc.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_emfqWhdbKJRC5srUh1RjPQ_RyIuy9I3'; // Plak hier je gehele publishable key uit je screenshot
+    const SUPABASE_ANON_KEY = 'sb_publishable_emfqWhdbKJRC5srUh1RjPQ_RyIuy9I3'; 
 
-    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    let recordId = null;
+    // Unieke variabelenaam om de SyntaxError te voorkomen
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let huidigeFotoUrl = '';
 
-    // Data ophalen bij het openen van de pagina
+    // Data ophalen bij het laden
     async function loadData() {
-        const { data, error } = await supabase.from('site_content').select('*').limit(1).single();
-        if (data) {
-            recordId = data.id;
-            document.getElementById('telefoon').value = data.telefoon || '';
-            document.getElementById('email').value = data.email || '';
-            document.getElementById('intro_tekst').value = data.intro_tekst || '';
-            huidigeFotoUrl = data.foto_over_mij || '';
-            document.getElementById('huidigeFoto').innerText = 'Huidige foto: ' + huidigeFotoUrl;
+        try {
+            const { data, error } = await supabaseClient.from('site_content').select('*').eq('id', 1).single();
+            if (error) {
+                console.error("Fout bij ophalen:", error);
+                document.getElementById('huidigeFoto').innerText = 'Fout bij ophalen: ' + error.message;
+                return;
+            }
+            if (data) {
+                document.getElementById('telefoon').value = data.telefoon || '';
+                document.getElementById('email').value = data.email || '';
+                document.getElementById('intro_tekst').value = data.intro_tekst || '';
+                huidigeFotoUrl = data.foto_over_mij || '';
+                document.getElementById('huidigeFoto').innerText = 'Huidige foto: ' + huidigeFotoUrl;
+            }
+        } catch (err) {
+            console.error("Systeemfout:", err);
         }
     }
-    loadData();
+    
+    window.addEventListener('DOMContentLoaded', loadData);
 
-    // Formulier opslaan
-    document.getElementById('adminForm').addEventListener('submit', async (e) => {
-        e.preventDefault();
+    // Formulier afhandelen
+    document.getElementById('adminForm').addEventListener('submit', async function(e) {
+        e.preventDefault(); 
+
         const alertBox = document.getElementById('alert');
+        const submitBtn = document.getElementById('btnSubmit');
+
+        submitBtn.disabled = true;
         alertBox.className = 'alert alert-info';
         alertBox.innerText = 'Bezig met opslaan...';
         alertBox.classList.remove('d-none');
 
         let fotoUrl = huidigeFotoUrl;
 
-        // Foto uploaden naar Storage als er een nieuwe is gekozen
+        // 1. Foto uploaden als er een gekozen is
         const fileInput = document.getElementById('fotoFile');
         if (fileInput.files.length > 0) {
             const file = fileInput.files[0];
             const fileName = Date.now() + '_' + file.name;
-            const { data: uploadData, error: uploadError } = await supabase.storage.from('media').upload(fileName, file);
+            const { data: uploadData, error: uploadError } = await supabaseClient.storage.from('media').upload(fileName, file);
 
             if (uploadError) {
                 alertBox.className = 'alert alert-danger';
                 alertBox.innerText = 'Fout bij uploaden foto: ' + uploadError.message;
+                submitBtn.disabled = false;
                 return;
             }
 
-            const { data: publicUrlData } = supabase.storage.from('media').getPublicUrl(fileName);
+            const { data: publicUrlData } = supabaseClient.storage.from('media').getPublicUrl(fileName);
             fotoUrl = publicUrlData.publicUrl;
         }
 
-        // Database bijwerken
-        const { error } = await supabase.from('site_content').update({
+        // 2. Regel 1 updaten in de database
+        const { error } = await supabaseClient.from('site_content').update({
             telefoon: document.getElementById('telefoon').value,
             email: document.getElementById('email').value,
             intro_tekst: document.getElementById('intro_tekst').value,
             foto_over_mij: fotoUrl
-        }).eq('id', recordId);
+        }).eq('id', 1);
+
+        submitBtn.disabled = false;
 
         if (error) {
             alertBox.className = 'alert alert-danger';
