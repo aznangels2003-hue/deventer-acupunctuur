@@ -1,823 +1,345 @@
-<?php 
-$content = json_decode(file_get_contents(__DIR__ . '/content.json'), true); 
-?>
-<!DOCTYPE html>
-...
 <!DOCTYPE html>
 <!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!DOCTYPE html>
-
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-
 <!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-
 <!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-
 <!--[if gt IE 8]><!-->
-
 <html class="no-js" lang="nl">
-
 <!--<![endif]-->
 
-
-
 <head>
-
     <base href="https://deventeracupunctuur.nl/">
-
     <title>Acupunctuur Deventer | Acupunctuur Buqi Nollen</title>
-
-    <meta name="description" content="" />
-
     <meta charset="utf-8">
-
     <!--[if IE]>
-
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-
     <![endif]-->
-
     <meta name="description" content="">
-
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
     <meta name="format-detection" content="telephone=no">
 
-
-
-    <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
-
-
-
     <link rel="stylesheet" href="/assets/css/bootstrap.min.css?v=1768564739">
-
     <link rel="stylesheet" href="/assets/css/animations.css?v=1768564739">
-
     <link rel="stylesheet" href="/assets/css/font-awesome.css?v=1768564739">
-
     <link rel="stylesheet" href="/assets/css/main.css?v=1768564739" class="color-switcher-link">
-
     <link rel="stylesheet" href="/assets/css/shop.css?v=1768564739" class="color-switcher-link">
-
     <script src="/assets/js/vendor/modernizr-2.6.2.min.js"></script>
-
-
-
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB80v5sWbVxYcdHUHHPWTr4pXFM67GYv7A&libraries=marker"></script>
-
-
-
 </head>
 
-
-
 <body>
-
-<!-- wrappers for visual page editor and boxed version of template -->
-
 <div id="canvas">
-
     <div id="box_wrapper">
-
-        <!-- template sections -->
-
         <section class="page_toplogo ls s-pt-25 s-pb-20 s-py-md-30">
-
             <div class="container">
-
                 <div class="row align-items-center">
-
                     <div class="col-lg-12">
-
-
-
                         <div class="d-md-flex justify-content-md-end align-items-md-center">
-
                             <div class="mr-auto">
-
-                                <!--
-
-                        if you want to display toplogo info on smaller screens
-
-                        than use following CSS classes below:
-
-                         d-sm-flex justify-content-sm-center
-
-                     -->
-
                                 <div class="d-none d-md-flex justify-content-center justify-content-md-start">
-
                                     <a href="/" class="logo">
-
                                         <div class="d-flex flex-column">
-
-                                            <img src="/media/logo_2071.png" width="220" />
-
+                                            <img src="/media/logo_2071.png" width="220" alt="Logo" />
                                         </div>
-
                                     </a>
-
                                 </div>
-
                             </div>
-
-                            <!--
-
-                    if you want to display toplogo info on smaller screens
-
-                    than use following CSS classes below:
-
-                    d-sm-flex justify-md-content-end justify-content-sm-between align-items-center
-
-                -->
 
                             <div class="d-flex justify-md-content-end align-items-center">
-
                                 <div class="media">
-
                                     <div class="icon-styled color-main fs-40">
-
                                         <i class="ico-support"></i>
-
                                     </div>
-
-
-
                                     <div class="media-body">
-
-                                        <h6>
-
-                                            Maak een afspraak
-
-                                        </h6>
-
-                                        <p><a href="tel:+31617519552">06 175 195 52</a></p>
-
+                                        <h6>Maak een afspraak</h6>
+                                        <p><a id="site-telefoon" href="tel:+31617519552">06 175 195 52</a></p>
                                     </div>
-
                                 </div>
 
-
-
                                 <div class="media">
-
                                     <div class="icon-styled color-main fs-40">
-
                                         <i class="ico-placeholders"></i>
-
                                     </div>
-
                                     <div class="media-body">
-
-                                        <h6>
-
-                                            Adres
-
-                                        </h6>
-
-                                        <p>
-
-                                            Richard Holstraat 15<br>
-
-                                            7425GM Deventer
-
-                                        </p>
-
+                                        <h6>Adres</h6>
+                                        <p>Richard Holstraat 15<br>7425GM Deventer</p>
                                     </div>
-
                                 </div>
-
-
 
                                 <div class="media">
-
                                     <div class="icon-styled color-main fs-40">
-
                                         <i class="ico-email"></i>
-
                                     </div>
-
-
-
                                     <div class="media-body">
-
-                                        <h6>
-
-                                            Neem contact op
-
-                                        </h6>
-
-                                        <p><a href="mailto:nollen@deventeracupunctuur.nl">nollen@deventeracupunctuur.nl</a></p>
-
+                                        <h6>Neem contact op</h6>
+                                        <p><a id="site-email" href="mailto:nollen@deventeracupunctuur.nl">nollen@deventeracupunctuur.nl</a></p>
                                     </div>
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     </div>
-
-                    <!--<div class="col-lg-6">-->
-
                 </div>
-
             </div>
-
         </section>
-
-
-
-        <!-- header with single Bootstrap column only for navigation and includes. Used with topline and toplogo sections. Menu toggler must be in toplogo section -->
 
         <header class="page_header ls s-bordertop home-header nav-narrow s-py-5 s-py-lg-0">
-
             <div class="container">
-
                 <div class="row align-items-center">
-
                     <div class="d-block d-md-none col-12">
-
-                        <img src="/media/logo_2071.png" width="100" />
-
+                        <img src="/media/logo_2071.png" width="100" alt="Logo" />
                     </div>
-
                     <div class="col-xl-12">
-
-
-
                         <div class="nav-wrap with-top-buttons">
-
-                            <!-- main nav start -->
-
                             <nav class="top-nav">
-
                                 <ul class="nav sf-menu">
-
-                                    <li class="active">
-
-                                        <a href="/">Home</a>
-
-                                    </li>
-
-                                    <li class="">
-
+                                    <li class="active"><a href="/">Home</a></li>
+                                    <li>
                                         <a href="de-praktijk.html">De praktijk</a>
-
                                         <ul>
-
-                                            <li>
-
-                                                <a href="/de-praktijk.html/nieuws">Nieuws</a>
-
-                                            </li>
-
-                                            <li>
-
-                                                <a href="/de-praktijk.html/openingstijden">Openingstijden</a>
-
-                                            </li>
-
-                                            <li>
-
-                                                <a href="tarieven.html">Tarieven</a>
-
-                                            </li>
-
+                                            <li><a href="/de-praktijk.html/nieuws">Nieuws</a></li>
+                                            <li><a href="/de-praktijk.html/openingstijden">Openingstijden</a></li>
+                                            <li><a href="tarieven.html">Tarieven</a></li>
                                         </ul>
-
                                     </li>
-
-                                    <li class="">
-
+                                    <li>
                                         <a href="behandeling.html">Behandeling</a>
-
                                         <ul>
-
-                                            <li>
-
-                                                <a href="/behandelingen/acupunctuur.html">Acupunctuur</a>
-
-                                            </li>
-
-                                            <li>
-
-                                                <a href="/behandelingen.html/werkwijze-behandelingen">Werkwijze behandelingen</a>
-
-                                            </li>
-
-                                            <li>
-
-                                                <a href="/behandeling/behandelmethode.html">Behandelmethode</a>
-
-                                            </li>
-
-                                            <li>
-
-                                                <a href="/behandelingen/buqi-r-taijiwuxigongr-taiji-tao-filosofie.html">Buqi ®/ Taijiwuxigong® / Taiji / Tao filosofie</a>
-
-                                            </li>
-
+                                            <li><a href="/behandelingen/acupunctuur.html">Acupunctuur</a></li>
+                                            <li><a href="/behandelingen.html/werkwijze-behandelingen">Werkwijze behandelingen</a></li>
+                                            <li><a href="/behandeling/behandelmethode.html">Behandelmethode</a></li>
+                                            <li><a href="/behandelingen/buqi-r-taijiwuxigongr-taiji-tao-filosofie.html">Buqi ®/ Taijiwuxigong® / Taiji / Tao filosofie</a></li>
                                         </ul>
-
                                     </li>
-
-                                    <li class="">
-
-                                        <a href="therapeut.html">Therapeut</a>
-
-                                    </li>
-
-                                    <li class="">
-
-                                        <a href="contact.html">Contact</a>
-
-                                    </li>
-
+                                    <li><a href="therapeut.html">Therapeut</a></li>
+                                    <li><a href="contact.html">Contact</a></li>
                                 </ul>
-
                             </nav>
-
-
-
-                            <a href="tel:+31617519552" class="d-none d-md-block btn btn-small btn-outline-maincolor mr-2">Bel mij </a>
-
-
-
+                            <a href="tel:+31617519552" class="d-none d-md-block btn btn-small btn-outline-maincolor mr-2">Bel mij</a>
                         </div>
-
-
-
                     </div>
-
                 </div>
-
             </div>
-
-
-
-            <!-- header toggler -->
-
-
-
             <span class="toggle_menu main-toggle"><span></span></span>
-
-
-
         </header>
 
-
-
-        
-
-    <section class="page_slider ds">
-
-        <div class="flexslider" data-nav="false">
-
-            <ul class="slides">
-
-                                <li class="cover-image">
-
-                    <span class="flexslider-overlay"></span>
-
-                    <img src="http://deventeracupunctuur.nl/media/span-classcolor-maindurf-span-de-stap-te-nemen_1777.jpg?v=1.01" alt="" style="max-height: 700px">
-
-                    <div class="container">
-
-                        <div class="row">
-
-                            <div class="col-md-12">
-
-                                <div class="intro_layers_wrapper">
-
-                                    <div class="intro_layers">
-
-                                        <div class="intro_layer" data-animation="fadeInDown">
-
-                                            <p class="intro_before_featured_word">Welkom op de website van</p>
-
-                                        </div>
-
-                                        <div class="intro_layer" data-animation="fadeInDown">
-
-                                            <div class="d-inline-block">
-
-                                                <h2 class="intro_featured_word">
-
-                                                    <span class="color-main">Deventer</span> Acupunctuur
-
-                                                </h2>
-
+        <section class="page_slider ds">
+            <div class="flexslider" data-nav="false">
+                <ul class="slides">
+                    <li class="cover-image">
+                        <span class="flexslider-overlay"></span>
+                        <img src="http://deventeracupunctuur.nl/media/span-classcolor-maindurf-span-de-stap-te-nemen_1777.jpg?v=1.01" alt="" style="max-height: 700px">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="intro_layers_wrapper">
+                                        <div class="intro_layers">
+                                            <div class="intro_layer" data-animation="fadeInDown">
+                                                <p class="intro_before_featured_word">Welkom op de website van</p>
                                             </div>
-
+                                            <div class="intro_layer" data-animation="fadeInDown">
+                                                <div class="d-inline-block">
+                                                    <h2 class="intro_featured_word">
+                                                        <span class="color-main">Deventer</span> Acupunctuur
+                                                    </h2>
+                                                </div>
+                                            </div>
+                                            <div class="intro_layer" data-animation="fadeInDown">
+                                                <p class="intro_after_featured_word">Breng balans in uw gezondheid, vitaliteit en emotie<br />dmv een unieke afstemming en behandeling.</p>
+                                            </div>
+                                            <div class="intro_layer slider-buttons" data-animation="fadeInDown">
+                                                <a href="therapeut" class="btn btn-big btn-maincolor">Meer over mij</a>
+                                            </div>
                                         </div>
-
-
-
-                                        <div class="intro_layer" data-animation="fadeInDown">
-
-                                            <p class="intro_after_featured_word">Breng balans in uw gezondheid, vitaliteit en emotie<br />dmv een unieke afstemming en behandeling.</p>
-
-                                        </div>
-
-
-
-                                        <div class="intro_layer slider-buttons" data-animation="fadeInDown">
-
-                                            <a href="therapeut" class="btn btn-big btn-maincolor">Meer over mij</a>
-
-                                        </div>
-
-                                    </div> <!-- eof .intro_layers -->
-
-                                </div> <!-- eof .intro_layers_wrapper -->
-
-                            </div> <!-- eof .col-* -->
-
-                        </div><!-- eof .row -->
-
-                    </div><!-- eof .container -->
-
-                </li>
-
-                            </ul>
-
-        </div> <!-- eof flexslider -->
-
-    </section>
-
-
-
-    <section id="about" class="s-pt-60 s-pb-55 s-pt-lg-100 s-pb-lg-95 s-pt-xl-150 s-pb-xl-50 images-overlay ls c-gutter-70 container-px-0 text-center text-xl-left">
-
-        <div class="container">
-
-            <div class="row">
-
-                <div class="col-12 col-xl-5 animate" data-animation="fadeInLeft">
-
-                    <div class="overlay-image">
-
-                        <div class="image-front">
-
-                            <br /><br />
-
-<img src="/media/_5053.jpeg" alt="" style="max-height: 700px; border-radius: 20px; filter: brightness(1.5);">                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="col-12 col-xl-7 animate" data-animation="fadeInRight">
-
-                    <div class="divider-60 hidden-divider"></div>
-
-                    <p class="subtitle special-subtitle">Deventer Acupunctuur</p>
-
-                    <h3 class="special-heading" style="padding-bottom: 0px;"><span class="color-main">Acupunctuur Buqi Nollen</h3>
-
-                    <div class="divider-55 d-none d-lg-block"></div>
-
-                    <p>In de praktijk te Deventer staan rust, aandacht en jouw welzijn centraal. <br />Acupunctuur helpt om weer in balans te komen, klachten te verlichten en je energie terug te vinden.<br />Wat ons uniek maakt, is de combinatie van jarenlange ervaring en ontwikkeling op het gebied van oosterse geneeskunde gecombineerd met westerse (para)medische kennis. <br />Iedere behandeling is afgestemd op uw persoonlijke situatie. Tijdens de behandelingen wordt acupunctuur TCM, Buqi en Taijiwuxigong&reg; ingezet. Dit alles in een rustige en ontspannen sfeer. Zo krijgt u alle ruimte uw gezondheid te verbeteren.<br />De behandeling zal 1 tot 1,5 uur duren.<br /> Ook is er gelegenheid tot deelname aan een&nbsp; Taijiwuxigong oefengroep, om uw herstel te bespoedigen.<br /><br /></p>
-
-                </div>
-
-            </div>
-
-            <div class="divider-95 divider-exl-140 d-none d-xl-block"></div>
-
-        </div>
-
-    </section>
-
-
-
-
-
-
-
-
-
-    <section id="eco-funeral" class="s-py-55 s-pt-lg-95 s-pb-lg-100 s-pt-xl-145 s-pb-xl-150 ds s-parallax s-overlay text-center c-gutter-60 eco-funeral-section">
-
-        <div class="container">
-
-            <div class="row">
-
-                <div class="col-12 col-lg-8 offset-lg-2">
-
-                    <p class="subtitle">Acupunctuur Deventer</p>
-
-                    <h3 class="special-heading">Persoonlijk</h3>
-
-                    <div class="divider-60 d-none d-lg-block"></div>
-
-                    <p>De praktijk onderscheidt zich door een professionele en persoonlijke benadering in een rustige sfeer.&nbsp;</p>
-
-                    <div class="divider-40 d-none d-lg-block"></div>
-
-                    <a href="tel:+31617519552" class="btn btn-maincolor2 mr-2">Bel mij: 06 175 195 52</a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <section class="ls s-pt-55 s-pb-25 s-pt-lg-130 s-pb-lg-65 s-pt-lg-150 s-pb-xl-145 team-single">
-
-        <div class="container">
-
-            <div class="divider-30 d-none d-xl-block"></div>
-
-            <div class="row">
-
-                <div class="col-12">
-
-                    <div class="row c-gutter-70 align-items-center c-mb-30 c-mb-xl-0 text-center text-xl-left">
-
-
-
-                        <div class="col-lg-6 image-before-image text-lg-center">
-
-                            <img src="/media/over-mij_7748.png?v=1.01" alt="" width="50%">
-
-
-
-                        </div>
-
-
-
-                        <div class="col-lg-6">
-
-                            <p class="subtitle">Acupunctuur Deventer</p>
-
-                            <h3 class="team-name">Jos Nollen</h3>
-
-                            <div class="divider-55 d-none d-lg-block"></div>
-
-                            Acupunctuur Buqi Nollen is in 1993 opgericht en richt zich d.m.v.Traditionele Chinese Geneeskunde (TCM) op herstel van lichaamsfuncties en welbevinden.(gezondheid) Acupunctuur is hiervan de bekendste behandelmethode.
-
-                            <div class="divider-43 d-none d-lg-block"></div>
-
-                            <div class="d-flex align-items-center justify-content-between">
-
-                                <a href="tel:+31617519552" class="btn btn-maincolor">Bel mij</a>
-
-                                <span class="text-divider">of</span>
-
-                                <a href="therapeut" class="btn-link d-none d-sm-flex">Lees meer over mij</a>
-
+                                    </div>
+                                </div>
                             </div>
-
-                            <div class="divider-40 d-none d-lg-block"></div>
-
                         </div>
-
-                    </div>
-
-                </div>
-
+                    </li>
+                </ul>
             </div>
-
-        </div>
-
-    </section>
-
-
-
-
-
-<footer class="page_footer ds c-gutter-50 bg-yellow" style="padding-top: 40px; padding-bottom: 30px;">            <div class="container">
-
-                <div class="row">
-
-                    <div class="col-md-4 text-center animate animated fadeInUp" data-animation="fadeInUp">
-
-
-
-                        <div class="widget widget_text">
-
-                            <h3 class="widget-title next-image-background">Acupunctuur Buqi Nollen</h3>
-
-
-
-                            <p>
-
-                                Wordt vergoed door veel zorgverzekeraars naar de polisvoorwaarden.
-
-                            </p>
-
-                            <img src="/media/nva_6488.jpg" width="150" /><br /><br />
-
-                            <img src="/media/logo-geschilleninstantie-stichting-zorggeschil_6878.png" width="100" /><br /><br />
-
-                            <img src="/media/kab-logo_9661.png" width="80" />
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="col-md-4 text-center animate animated fadeInUp" data-animation="fadeInUp">
-
-                        <div class="widget widget_icons_list">
-
-                            <h3>Contact</h3>
-
-                            <ul class="list-bordered">
-
-                                <li class="icon-inline">
-
-                                    <div class="icon-styled icon-top color-main fs-14">
-
-                                        <i class="fa fa-map-marker"></i>
-
-                                    </div>
-
-                                    <p>Deventer</p>
-
-                                </li>
-
-                                <li class="icon-inline">
-
-                                    <div class="icon-styled icon-top color-main fs-14">
-
-                                        <i class="fa fa-phone"></i>
-
-                                    </div>
-
-                                    <p><a href="tel:+31617519552">06 175 195 52</a></p>
-
-                                </li>
-
-                                <li class="icon-inline">
-
-                                    <div class="icon-styled icon-top color-main fs-14">
-
-                                        <i class="fa fa-building"></i>
-
-                                    </div>
-
-                                    <p>KvK: 08198300</p>
-
-                                </li>
-
-                                <li class="icon-inline">
-
-                                    <div class="icon-styled icon-top color-main fs-14">
-
-                                        <i class="fa fa-envelope"></i>
-
-                                    </div>
-
-                                    <p>
-
-                                        <a href="mailto:nollen@deventeracupunctuur.nl">nollen@deventeracupunctuur.nl</a>
-
-                                    </p>
-
-                                </li>
-
-                            </ul>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="col-md-4 text-center animate animated fadeInUp" data-animation="fadeInUp">
-
-                        <div class="widget widget_mailchimp">
-
-
-
-                            <h3 class="widget-title">Menu</h3>
-
-                            <ul class="list-bordered">
-
-                                <li><a href="/behandelingen/acupunctuur.html">Acupunctuur</a></li>
-
-                                <li><a href="/behandelingen/buqi-r-taijiwuxigongr-taiji-tao-filosofie.html">Buqi ®/ Taijiwuxigong® / Taiji / Tao filosofie</a></li>
-
-                                <li><a href="/behandelingen.html/indicatielijst.html">Indicatielijst</a></li>
-
-                                <li><a href="tarieven.html">Prijslijst</a></li>
-
-                                <li><a href="/media/disclaimer_8209.pdf" download>Disclaimer leden NVA</a></li>
-
-                                <li><a href="/media/behandelvoorwaarden_7962.pdf" download>Behandelvoorwaarden</a></li>
-
-                                <li><a href="/media/algemene-voorwaarden_5520.pdf" download>Algemene voorwaarden</a></li>
-
-                                <li><a href="/media/avg-invul-toestemmingsformulier_3948.pdf" download>AVG invul toestemmingsformulier</a></li>
-
-                                <li><a href="https://www.acupunctuur.nl/pages/klachtenprocedure-organisatie" target="_blank" rel="nofollow noopener noreferrer">Klachten procedure</a></li>
-
-                            </ul>
-
-
-
-                        </div>
-
-                    </div>
-
-
-
-                </div>
-
-            </div>
-
-        </footer>
-
-
-
-        <section class="page_copyright ls s-py-20">
-
-            <div class="container">
-
-                <div class="row align-items-center">
-
-                    <div class="col-md-6 text-center text-md-left animate" data-animation="fadeInUp">
-
-                        <p>&copy; <span class="copyright_year">2026</span> Alle rechten voorbehouden, inclusief foto's en teksten.</p>
-
-                    </div>
-
-                    
-
-                </div>
-
-            </div>
-
         </section>
 
+        <section id="about" class="s-pt-60 s-pb-55 s-pt-lg-100 s-pb-lg-95 s-pt-xl-150 s-pb-xl-50 images-overlay ls c-gutter-70 container-px-0 text-center text-xl-left">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-xl-5 animate" data-animation="fadeInLeft">
+                        <div class="overlay-image">
+                            <div class="image-front">
+                                <br /><br />
+                                <img src="/media/_5053.jpeg" alt="" style="max-height: 700px; border-radius: 20px; filter: brightness(1.5);">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-xl-7 animate" data-animation="fadeInRight">
+                        <div class="divider-60 hidden-divider"></div>
+                        <p class="subtitle special-subtitle">Deventer Acupunctuur</p>
+                        <h3 class="special-heading" style="padding-bottom: 0px;"><span class="color-main">Acupunctuur Buqi Nollen</span></h3>
+                        <div class="divider-55 d-none d-lg-block"></div>
+                        <p id="site-intro">In de praktijk te Deventer staan rust, aandacht en jouw welzijn centraal. <br />Acupunctuur helpt om weer in balans te komen, klachten te verlichten en je energie terug te vinden.<br />Wat ons uniek maakt, is de combinatie van jarenlange ervaring en ontwikkeling op het gebied van oosterse geneeskunde gecombineerd met westerse (para)medische kennis. <br />Iedere behandeling is afgestemd op uw persoonlijke situatie. Tijdens de behandelingen wordt acupunctuur TCM, Buqi en Taijiwuxigong® ingezet. Dit alles in een rustige en ontspannen sfeer. Zo krijgt u alle ruimte uw gezondheid te verbeteren.<br />De behandeling zal 1 tot 1,5 uur duren.<br /> Ook is er gelegenheid tot deelname aan een Taijiwuxigong oefengroep, om uw herstel te bespoedigen.<br /><br /></p>
+                    </div>
+                </div>
+                <div class="divider-95 divider-exl-140 d-none d-xl-block"></div>
+            </div>
+        </section>
 
+        <section id="eco-funeral" class="s-py-55 s-pt-lg-95 s-pb-lg-100 s-pt-xl-145 s-pb-xl-150 ds s-parallax s-overlay text-center c-gutter-60 eco-funeral-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-lg-8 offset-lg-2">
+                        <p class="subtitle">Acupunctuur Deventer</p>
+                        <h3 class="special-heading">Persoonlijk</h3>
+                        <div class="divider-60 d-none d-lg-block"></div>
+                        <p>De praktijk onderscheidt zich door een professionele en persoonlijke benadering in een rustige sfeer.</p>
+                        <div class="divider-40 d-none d-lg-block"></div>
+                        <a href="tel:+31617519552" class="btn btn-maincolor2 mr-2">Bel mij: 06 175 195 52</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <section class="ls s-pt-55 s-pb-25 s-pt-lg-130 s-pb-lg-65 s-pt-lg-150 s-pb-xl-145 team-single">
+            <div class="container">
+                <div class="divider-30 d-none d-xl-block"></div>
+                <div class="row">
+                    <div class="col-12">
+                        <div class="row c-gutter-70 align-items-center c-mb-30 c-mb-xl-0 text-center text-xl-left">
+                            <div class="col-lg-6 image-before-image text-lg-center">
+                                <img id="site-foto" src="/media/over-mij_7748.png?v=1.01" alt="" width="50%">
+                            </div>
+                            <div class="col-lg-6">
+                                <p class="subtitle">Acupunctuur Deventer</p>
+                                <h3 class="team-name">Jos Nollen</h3>
+                                <div class="divider-55 d-none d-lg-block"></div>
+                                Acupunctuur Buqi Nollen is in 1993 opgericht en richt zich d.m.v.Traditionele Chinese Geneeskunde (TCM) op herstel van lichaamsfuncties en welbevinden.(gezondheid) Acupunctuur is hiervan de bekendste behandelmethode.
+                                <div class="divider-43 d-none d-lg-block"></div>
+                                <div class="d-flex align-items-center justify-content-between">
+                                    <a href="tel:+31617519552" class="btn btn-maincolor">Bel mij</a>
+                                    <span class="text-divider">of</span>
+                                    <a href="therapeut" class="btn-link d-none d-sm-flex">Lees meer over mij</a>
+                                </div>
+                                <div class="divider-40 d-none d-lg-block"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <footer class="page_footer ds c-gutter-50 bg-yellow" style="padding-top: 40px; padding-bottom: 30px;">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4 text-center animate animated fadeInUp" data-animation="fadeInUp">
+                        <div class="widget widget_text">
+                            <h3 class="widget-title next-image-background">Acupunctuur Buqi Nollen</h3>
+                            <p>Wordt vergoed door veel zorgverzekeraars naar de polisvoorwaarden.</p>
+                            <img src="/media/nva_6488.jpg" width="150" alt="" /><br /><br />
+                            <img src="/media/logo-geschilleninstantie-stichting-zorggeschil_6878.png" width="100" alt="" /><br /><br />
+                            <img src="/media/kab-logo_9661.png" width="80" alt="" />
+                        </div>
+                    </div>
 
-    </div><!-- eof #box_wrapper -->
+                    <div class="col-md-4 text-center animate animated fadeInUp" data-animation="fadeInUp">
+                        <div class="widget widget_icons_list">
+                            <h3>Contact</h3>
+                            <ul class="list-bordered">
+                                <li class="icon-inline">
+                                    <div class="icon-styled icon-top color-main fs-14"><i class="fa fa-map-marker"></i></div>
+                                    <p>Deventer</p>
+                                </li>
+                                <li class="icon-inline">
+                                    <div class="icon-styled icon-top color-main fs-14"><i class="fa fa-phone"></i></div>
+                                    <p><a href="tel:+31617519552">06 175 195 52</a></p>
+                                </li>
+                                <li class="icon-inline">
+                                    <div class="icon-styled icon-top color-main fs-14"><i class="fa fa-building"></i></div>
+                                    <p>KvK: 08198300</p>
+                                </li>
+                                <li class="icon-inline">
+                                    <div class="icon-styled icon-top color-main fs-14"><i class="fa fa-envelope"></i></div>
+                                    <p><a href="mailto:nollen@deventeracupunctuur.nl">nollen@deventeracupunctuur.nl</a></p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
 
-</div><!-- eof #canvas -->
+                    <div class="col-md-4 text-center animate animated fadeInUp" data-animation="fadeInUp">
+                        <div class="widget widget_mailchimp">
+                            <h3 class="widget-title">Menu</h3>
+                            <ul class="list-bordered">
+                                <li><a href="/behandelingen/acupunctuur.html">Acupunctuur</a></li>
+                                <li><a href="/behandelingen/buqi-r-taijiwuxigongr-taiji-tao-filosofie.html">Buqi ®/ Taijiwuxigong® / Taiji / Tao filosofie</a></li>
+                                <li><a href="/behandelingen.html/indicatielijst.html">Indicatielijst</a></li>
+                                <li><a href="tarieven.html">Prijslijst</a></li>
+                                <li><a href="/media/disclaimer_8209.pdf" download>Disclaimer leden NVA</a></li>
+                                <li><a href="/media/behandelvoorwaarden_7962.pdf" download>Behandelvoorwaarden</a></li>
+                                <li><a href="/media/algemene-voorwaarden_5520.pdf" download>Algemene voorwaarden</a></li>
+                                <li><a href="/media/avg-invul-toestemmingsformulier_3948.pdf" download>AVG invul toestemmingsformulier</a></li>
+                                <li><a href="https://www.acupunctuur.nl/pages/klachtenprocedure-organisatie" target="_blank" rel="nofollow noopener noreferrer">Klachten procedure</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
 
-
-
-
+        <section class="page_copyright ls s-py-20">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-left animate" data-animation="fadeInUp">
+                        <p>&copy; <span class="copyright_year">2026</span> Alle rechten voorbehouden, inclusief foto's en teksten.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
 
 <script src="/assets/js/compressed.js"></script>
-
 <script src="/assets/js/main.js"></script>
 
 <!-- Supabase Script voor dynamische inhoud -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
     const SUPABASE_URL = 'https://lsovxbvxpmwgsdnxzpoc.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_emfqWhdbKJRC5srUh1RjPQ_RyIuy9I3'; // Plak hier exact dezelfde publishable key!
+    const SUPABASE_ANON_KEY = 'sb_publishable_emfqWhdbKJRC5srUh1RjPQ_RyIuy9I3';
 
-    const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     async function fetchContent() {
-        const { data, error } = await supabase.from('site_content').select('*').limit(1).single();
-        if (data) {
-            // Zoekt elementen met id's op en vult de Supabase-data in
-            const telEl = document.getElementById('site-telefoon');
-            if (telEl) {
-                telEl.innerText = data.telefoon;
-                telEl.href = 'tel:' + data.telefoon;
+        try {
+            const { data, error } = await supabaseClient.from('site_content').select('*').eq('id', 1).single();
+            if (error) {
+                console.error("Fout bij ophalen Supabase content:", error);
+                return;
             }
+            if (data) {
+                const telEl = document.getElementById('site-telefoon');
+                if (telEl && data.telefoon) {
+                    telEl.innerText = data.telefoon;
+                    telEl.href = 'tel:' + data.telefoon;
+                }
 
-            const mailEl = document.getElementById('site-email');
-            if (mailEl) {
-                mailEl.innerText = data.email;
-                mailEl.href = 'mailto:' + data.email;
-            }
+                const mailEl = document.getElementById('site-email');
+                if (mailEl && data.email) {
+                    mailEl.innerText = data.email;
+                    mailEl.href = 'mailto:' + data.email;
+                }
 
-            const introEl = document.getElementById('site-intro');
-            if (introEl) {
-                introEl.innerText = data.intro_tekst;
-            }
+                const introEl = document.getElementById('site-intro');
+                if (introEl && data.intro_tekst) {
+                    introEl.innerText = data.intro_tekst;
+                }
 
-            const fotoEl = document.getElementById('site-foto');
-            if (fotoEl && data.foto_over_mij) {
-                fotoEl.src = data.foto_over_mij;
+                const fotoEl = document.getElementById('site-foto');
+                if (fotoEl && data.foto_over_mij) {
+                    fotoEl.src = data.foto_over_mij;
+                }
             }
+        } catch (err) {
+            console.error("Systeemfout:", err);
         }
     }
-    fetchContent();
+    
+    window.addEventListener('DOMContentLoaded', fetchContent);
 </script>
-
-</body>
-
-
-
-</html> 
-<script src="/assets/js/compressed.js"></script>
-<script src="/assets/js/main.js"></script>
 </body>
 </html>
-
