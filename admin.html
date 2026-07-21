@@ -14,23 +14,38 @@
     <div id="alert" class="alert d-none"></div>
 
     <form id="adminForm">
+        <!-- Kies welke pagina je wilt bewerken -->
+        <div class="mb-3 p-3 bg-light border rounded">
+            <label class="form-label font-weight-bold"><strong>Kies de pagina die je wilt bewerken:</strong></label>
+            <select id="paginaSelect" class="form-select font-weight-bold text-primary">
+                <option value="home">Homepagina (index.html)</option>
+                <option value="de-praktijk">De Praktijk (de-praktijk.html)</option>
+                <option value="behandeling">Behandeling (behandeling.html)</option>
+                <option value="therapeut">Therapeut (therapeut.html)</option>
+                <option value="tarieven">Tarieven (tarieven.html)</option>
+                <option value="contact">Contact (contact.html)</option>
+            </select>
+        </div>
+
+        <hr>
+
         <div class="mb-3">
-            <label class="form-label font-weight-bold">Telefoonnummer</label>
+            <label class="form-label font-weight-bold">Algemeen Telefoonnummer</label>
             <input type="text" id="telefoon" class="form-control" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label font-weight-bold">E-mailadres</label>
+            <label class="form-label font-weight-bold">Algemeen E-mailadres</label>
             <input type="email" id="email" class="form-control" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label font-weight-bold">Introductietekst (Homepagina)</label>
-            <textarea id="intro_tekst" class="form-control" rows="5" required></textarea>
+            <label class="form-label font-weight-bold">Tekst van de gekozen pagina</label>
+            <textarea id="intro_tekst" class="form-control" rows="6" required></textarea>
         </div>
 
         <div class="mb-3">
-            <label class="form-label font-weight-bold">Foto 'Over Mij' wijzigen</label>
+            <label class="form-label font-weight-bold">Afbeelding van deze pagina wijzigen</label>
             <input type="file" id="fotoFile" class="form-control" accept="image/*">
             <small class="text-muted d-block mt-1" id="huidigeFoto">Laden...</small>
         </div>
@@ -44,17 +59,16 @@
     const SUPABASE_URL = 'https://lsovxbvxpmwgsdnxzpoc.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_emfqWhdbKJRC5srUh1RjPQ_RyIuy9I3'; 
 
-    // Unieke variabelenaam om de SyntaxError te voorkomen
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let huidigeFotoUrl = '';
 
-    // Data ophalen bij het laden
+    // Data ophalen voor de gekozen pagina
     async function loadData() {
+        const gekozenPagina = document.getElementById('paginaSelect').value;
         try {
-            const { data, error } = await supabaseClient.from('site_content').select('*').eq('id', 1).single();
-            if (error) {
+            const { data, error } = await supabaseClient.from('site_content').select('*').eq('pagina', gekozenPagina).single();
+            if (error && error.code !== 'PGRST116') {
                 console.error("Fout bij ophalen:", error);
-                document.getElementById('huidigeFoto').innerText = 'Fout bij ophalen: ' + error.message;
                 return;
             }
             if (data) {
@@ -62,19 +76,27 @@
                 document.getElementById('email').value = data.email || '';
                 document.getElementById('intro_tekst').value = data.intro_tekst || '';
                 huidigeFotoUrl = data.foto_over_mij || '';
-                document.getElementById('huidigeFoto').innerText = 'Huidige foto: ' + huidigeFotoUrl;
+                document.getElementById('huidigeFoto').innerText = 'Huidige afbeelding: ' + (huidigeFotoUrl || 'Geen');
+            } else {
+                // Als pagina nog geen eigen data heeft
+                document.getElementById('intro_tekst').value = '';
+                document.getElementById('huidigeFoto').innerText = 'Huidige afbeelding: Geen';
+                huidigeFotoUrl = '';
             }
         } catch (err) {
             console.error("Systeemfout:", err);
         }
     }
-    
+
+    // Luister naar verandering van de geselecteerde pagina
+    document.getElementById('paginaSelect').addEventListener('change', loadData);
     window.addEventListener('DOMContentLoaded', loadData);
 
     // Formulier afhandelen
     document.getElementById('adminForm').addEventListener('submit', async function(e) {
         e.preventDefault(); 
 
+        const gekozenPagina = document.getElementById('paginaSelect').value;
         const alertBox = document.getElementById('alert');
         const submitBtn = document.getElementById('btnSubmit');
 
@@ -85,7 +107,7 @@
 
         let fotoUrl = huidigeFotoUrl;
 
-        // 1. Foto uploaden als er een gekozen is
+        // Foto uploaden indien gekozen
         const fileInput = document.getElementById('fotoFile');
         if (fileInput.files.length > 0) {
             const file = fileInput.files[0];
@@ -103,13 +125,16 @@
             fotoUrl = publicUrlData.publicUrl;
         }
 
-        // 2. Regel 1 updaten in de database
-        const { error } = await supabaseClient.from('site_content').update({
+        // Opslaan of updaten per pagina
+        const payload = {
+            pagina: gekozenPagina,
             telefoon: document.getElementById('telefoon').value,
             email: document.getElementById('email').value,
             intro_tekst: document.getElementById('intro_tekst').value,
             foto_over_mij: fotoUrl
-        }).eq('id', 1);
+        };
+
+        const { error } = await supabaseClient.from('site_content').upsert(payload, { onConflict: 'pagina' });
 
         submitBtn.disabled = false;
 
@@ -118,9 +143,10 @@
             alertBox.innerText = 'Fout bij opslaan: ' + error.message;
         } else {
             alertBox.className = 'alert alert-success';
-            alertBox.innerText = 'Aanpassingen succesvol opgeslagen op de website!';
+            alertBox.innerText = 'Aanpassingen voor "' + gekozenPagina + '" succesvol opgeslagen!';
             huidigeFotoUrl = fotoUrl;
-            document.getElementById('huidigeFoto').innerText = 'Huidige foto: ' + fotoUrl;
+            document.getElementById('huidigeFoto').innerText = 'Huidige afbeelding: ' + fotoUrl;
+            fileInput.value = ''; // Reset bestandkiezer
         }
     });
 </script>
